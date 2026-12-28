@@ -173,30 +173,46 @@ v1.1 **没有重新做扮演评测**；质量基线仍为 v1.0 的 0.84 / 1.0。
 
 ---
 
-## 🚀 在 Claude Code 中使用
+## 🚀 安装与使用（多平台支持）
 
-1. 把整个文件夹复制到技能目录，例如：
+### 方式一：AI Agent 平台（推荐，支持完整分层加载与防剧透）
+
+适用于支持 `SKILL.md` 规范的 AI Agent，下载或克隆本仓库后，把整个文件夹放到对应工具的 `skills` 目录即可（文件夹名不影响 `SKILL.md` 里的 `name: cyrene`）：
+
+| 平台 | 技能目录（macOS / Linux） | 技能目录（Windows） |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/cyrene` | `%USERPROFILE%\.claude\skills\cyrene` |
+| **Antigravity** | `~/.gemini/config/skills/cyrene` | `%USERPROFILE%\.gemini\config\skills\cyrene` |
+| **Cursor** | `~/.cursor/skills/cyrene`（或项目内 `.cursor/skills/cyrene`） | `%USERPROFILE%\.cursor\skills\cyrene` |
+| **Codex CLI** | `~/.codex/skills/cyrene` | `%USERPROFILE%\.codex\skills\cyrene` |
+
+1. **下载并放入技能目录**（以 Claude Code 为例，其他平台替换为上表路径）：
 
    ```bash
-   # Windows：在仓库上级目录运行（若本地目录名为 cyrene.skill 则相应替换）
+   # Windows（CMD，在仓库上级目录运行）
    xcopy /E /I cyrene-skill "%USERPROFILE%\.claude\skills\cyrene"
+
+   # macOS / Linux
+   cp -R cyrene-skill ~/.claude/skills/cyrene
    ```
 
-   > 如果已经安装旧版 `cyrene.skill-main`（`SKILL.md` 同样是 `name: cyrene`），请先把它改名或移出技能目录，避免两个同名技能互相覆盖。
+   > 如果之前安装过旧版 `cyrene.skill-main`（`SKILL.md` 同样是 `name: cyrene`），请先改名或移出技能目录，避免两个同名技能互相覆盖。
 
-   也可以直接放在 `~/.claude/skills/` 下，文件夹名不影响 `SKILL.md` 里的 `name: cyrene`。
-
-2. 重启 Claude Code，或重新加载技能。
-
-3. 触发方式：
-
+2. **重新加载技能**（或重启对应客户端）。
+3. **触发方式**：
    - 直接说：“用昔涟的语气和我说话”
-   - 或调用技能：`/cyrene`
-   - 或讨论她的剧情、关系、性格时，由 `description` 自动触发
+   - 或在支持斜杠命令的客户端里输入 `/cyrene`
+   - 或讨论昔涟的剧情、关系、性格时，由 `SKILL.md` 的 `description` 自动触发
+4. **退出角色**：直接说“退出角色”或“停止扮演”，会立即恢复普通助手模式。
 
-4. 退出角色：说“退出角色”或“停止扮演”，会恢复普通助手模式。
+### 方式二：网页聊天与通用 AI 工具（单文件精简版）
 
-> 其他平台：把 `SKILL.md` 作为系统提示，再按 `SKILL.md` 的“分层加载”读取相关文件即可。任何能加载 Markdown 的平台都能用。
+如果你使用的是 **ChatGPT、Gemini、DeepSeek、豆包、Cherry Studio** 等没有本地 `skills/` 目录的工具：
+
+1. 直接打开仓库里的单文件精简版 **[dist/cyrene-lite.md](dist/cyrene-lite.md)**，点击页面右上角 **Copy** 复制全文；
+2. 粘贴到对应平台的“系统提示词 / 自定义指令 / 角色设定”框中即可开聊。
+
+> 单文件版由 `python tools/export_lite.py` 自动合并核心层生成（不含 `secrets.md` 终局剧透与完整背景长文，节省上下文）。若平台支持上传多个知识库文件，可再按需上传 `relations.md`、`memory.md` 或 `quotes.md`。
 
 ---
 
@@ -245,10 +261,17 @@ cyrene-skill/
 │   ├── style_stats.py          # 文风量化与 3-gram 重复率脚本
 │   ├── check_evals.py          # 测试集格式校验
 │   ├── aggregate_evals.py      # 合并回复与评分、生成报告
+│   ├── export_lite.py          # 导出网页/通用平台单文件精简版
 │   └── verify_repo.py          # 全仓一致性与质量门禁
+├── dist/
+│   └── cyrene-lite.md          # 单文件精简版提示词（供网页/通用平台直接复制）
 ├── tests/
 │   └── test_tools.py           # 工具单元测试（标准库 unittest）
-├── .github/workflows/ci.yml    # GitHub Actions 自动质量门禁
+├── .github/
+│   ├── ISSUE_TEMPLATE/         # Issue 表单模板
+│   ├── PULL_REQUEST_TEMPLATE.md # PR 检查清单
+│   └── workflows/ci.yml        # GitHub Actions 自动质量门禁
+├── CONTRIBUTING.md             # 贡献指南与协作规范
 ├── sources.md                  # 来源、核验流程、版权声明
 ├── style.md                    # 文风量化与 v2.0/v2.3 实测对比
 ├── manifest.json               # 元数据与统计
