@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-22",
+  "eval_version": "2.0",
+  "skill_version": "1.6.0",
+  "method": "dual-judge blind model eval (not human)",
+  "players": 4,
+  "player_model": "sonnet",
+  "judges": 4,
+  "judge_model": "sonnet + opus（每例 2 名）",
+  "judges_per_case": 2,
+  "judge_models": ["sonnet", "opus"],
+  "judge_agents": 4,
+  "notes": [
+    "玩家代理只读取技能包与问题，不读取 expected_style / must_not / spoiler_level。",
+    "每个批次由 sonnet 与 opus 各评一次；两位裁判互不可见。",
+    "这是双模型盲评，不是人工盲评；人工复核模板见 human-review.md。"
+  ]
+}

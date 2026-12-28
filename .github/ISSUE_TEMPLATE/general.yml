@@ -1,0 +1,17 @@
+name: 功能建议或其他讨论
+description: 提出新测试用例、工具脚本改进或协作建议
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 想法或建议描述
+      description: 清晰说明你想解决什么问题或新增什么能力。
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 补充说明（可选）
+      description: 相关的文档、参考示例或实现思路。

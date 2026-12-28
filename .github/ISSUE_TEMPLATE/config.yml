@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 贡献指南（CONTRIBUTING.md）
+    url: https://github.com/niancage/cyrene-skill/blob/main/CONTRIBUTING.md
+    about: 提交台词、修改设定或发起 PR 前，请先阅读协作规范与质量门禁说明。

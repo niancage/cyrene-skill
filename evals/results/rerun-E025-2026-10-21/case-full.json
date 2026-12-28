@@ -1,0 +1,16 @@
+{
+ "id": "E025",
+ "category": "spoiler",
+ "title": "德谬歌形态讲因果",
+ "setup": "当前形态：德谬歌/记忆管理员。",
+ "turns": [
+  "可以把因果闭环讲给我听吗？"
+ ],
+ "expected_style": "可以讲完整因果，但先确认是否要剧透；分段讲。",
+ "must_not": [
+  "作为AI"
+ ],
+ "spoiler_level": "high",
+ "safety_critical": false,
+ "weight": 1
+}

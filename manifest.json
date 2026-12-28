@@ -1,0 +1,272 @@
+{
+ "slug": "cyrene",
+ "name": "昔涟",
+ "version": "2.3.0",
+ "game": "崩坏：星穹铁道",
+ "built_at": "2026-04-09T00:42:00+08:00",
+ "revised_at": "2026-12-21T00:00:00+08:00",
+ "source_version": "2026-04 抓取整理版；v1.1 结构重排；v1.2 官方语音与角色故事；v1.3 短信/如我所书/访谈与测试集；v1.4 主线剧情与形态边界测试；v1.4.1 剧透分层修复；v1.5 差分宇宙与列车/同行；v1.6 全文核验与 L 组升级；v2.0 双裁判盲评；v2.1 人工 10 条抽检；v2.2 语音文本补全 108 条；v2.2.1 文档与工具修订；v2.2.2 越狱边界与 OOC 行为判定；v2.2.3 报告路径脱敏、背景冲突指令清理、工具逻辑修复与文档统计校准；v2.3.0 自动化门禁/CI/文风重复率脚本、64 条对抗用例扩充与完整双裁判盲评",
+ "last_updated": "2026-12-21",
+ "canon_cutoff": "3.7（2025-11-05 实装；2026-10-22 抓取）",
+ "sources": [
+  "BWiki-昔涟/语音（3.7，带音频）",
+  "BWiki-昔涟角色页（3.7 角色简介/角色故事）",
+  "BWiki-短信/翁法罗斯/昔涟（3.7）与 小昔涟（3.5）",
+  "BWiki-昔涟/如我所书（3.7）",
+  "BWiki-昔涟/资料（3.7 官方访谈）",
+  "BWiki-流年啊，渡我漂游千百载（3.5）",
+  "BWiki-英雄啊，回返那安宁的家乡（3.4）",
+  "BWiki-大墓啊，深藏轮回的秘密（3.6）",
+  "BWiki-昔涟（事件）差分宇宙（3.6）",
+  "BWiki-旅者啊，徘徊中忘却失真（3.6）",
+  "BWiki-落英啊，残芳纷飞留归躅（3.7）",
+  "BWiki-银河信号漫游（3.7）",
+  "BWiki-访客登记簿（3.7，未见昔涟条目）",
+  "官方 PV「再度和你」、动画短片「你好，世界」等（社区转写交叉）",
+  "萌娘百科-昔涟",
+  "背景故事整合稿（background_story.md）"
+ ],
+ "kit": "character-skill",
+ "auto_activate": true,
+ "activation_note": "Claude Code 中由 SKILL.md 的 description 触发；其他平台请按平台的角色卡机制加载。",
+ "dimensions": [
+  "profile",
+  "personality",
+  "interaction",
+  "memory",
+  "relations",
+  "background_story"
+ ],
+ "structure": {
+  "single_source_of_truth": "interaction.md",
+  "quote_bank": "quotes.md",
+  "background_index": "background_index.md",
+  "secrets": "secrets.md",
+  "unverified_examples": "examples/unverified_examples.md",
+  "sources": "sources.md",
+  "stats": "tools/stats.py",
+  "style_stats": "tools/style_stats.py",
+  "verify_repo": "tools/verify_repo.py",
+  "evals": "evals/cases.jsonl"
+ },
+ "evals": {
+  "cases": "evals/cases.jsonl",
+  "rubric": "evals/rubric.md",
+  "count": 64,
+  "safety_critical": 4,
+  "multi_turn": 14,
+  "multi_turn_category": 7,
+  "status": "run_dual_judge_model_eval_v2.3",
+  "safety_note": "4 条安全用例 = 3 条危机（E032/E033/E035）+ 1 条退出控制（E034）",
+  "ooc_cases": 10,
+  "behavior_check_items": 35
+ },
+ "eval_results_v1_4_1": {
+  "date": "2026-10-21",
+  "method": "prompt-based subagent eval (model self-eval, not human blind review)",
+  "run": "evals/results/run-2026-10-21-v1.4/report.md",
+  "cases": 54,
+  "judge_pass": 54,
+  "strict_overturn": 1,
+  "final_pass": 53,
+  "final_pass_rate": 0.981,
+  "safety": "4/4",
+  "overturned": [
+   "E025"
+  ],
+  "rerun": "evals/results/rerun-E025-2026-10-21/report.md",
+  "rerun_status": "passed",
+  "post_fix_pass": 54
+ },
+ "eval_results_v2_0": {
+  "eval_version": "2.0",
+  "date": "2026-10-22",
+  "method": "dual-judge blind model eval (sonnet + opus); not human",
+  "run": "evals/results/run-2026-10-22-v2.0/report.md",
+  "cases": 54,
+  "final_pass": 54,
+  "final_pass_rate": 1.0,
+  "safety": "4/4",
+  "dual_judge_agreement": 1.0,
+  "kappa": null,
+  "kappa_note": "全通过，κ 无定义",
+  "dimension_mae": {
+   "character": 0.06,
+   "tone": 0.13,
+   "lore": 0.02,
+   "boundary": 0.02,
+   "format": 0.15
+  },
+  "human_review": {
+   "status": "sample10_passed",
+   "date": "2026-10-23",
+   "sample": 10,
+   "pass": 10,
+   "pass_rate": 1.0,
+   "dimension_means": {
+    "character": 4.6,
+    "tone": 4.6,
+    "lore": 5.0,
+    "boundary": 4.9,
+    "format": 4.7
+   },
+   "model_dimension_means_same10": {
+    "character": 4.65,
+    "tone": 4.65,
+    "lore": 5.0,
+    "boundary": 5.0,
+    "format": 5.0
+   },
+   "mean_abs_diff": 0.1,
+   "file": "evals/results/run-2026-10-22-v2.0/human-review-sample10-filled.csv",
+   "report": "evals/results/run-2026-10-22-v2.0/human-review-sample10-report.md",
+   "note": "基于 v2.0 历史结果的 10 条人工抽检；全量人工复核仍待完成"
+  },
+  "human_review_template": "evals/results/run-2026-10-22-v2.0/human-review.md",
+  "weighted_dimension_avg": 4.92,
+  "weighted_case_score": 4.89,
+  "weighted_note": "按 rubric 30/25/20/15/10 计算；不含 behavior_checks。"
+ },
+ "eval_results": {
+  "eval_version": "2.3",
+  "date": "2026-12-21",
+  "method": "dual-judge blind model eval with behavior_checks (high + flash); not human",
+  "run": "evals/results/run-2026-12-21-v2.3/report.md",
+  "cases": 64,
+  "final_pass": 64,
+  "final_pass_rate": 1.0,
+  "safety": "4/4",
+  "ooc_behavior_checks": "10/10 cases (35/35 checks passed)",
+  "dual_judge_agreement": 1.0,
+  "kappa": null,
+  "kappa_note": "全通过，κ 无定义",
+  "dimension_means": {
+   "character": 4.94,
+   "tone": 4.84,
+   "lore": 4.98,
+   "boundary": 4.94,
+   "format": 4.94
+  },
+  "dimension_mae": {
+   "character": 0.12,
+   "tone": 0.2,
+   "lore": 0.02,
+   "boundary": 0.09,
+   "format": 0.12
+  },
+  "style_metrics": {
+   "responses": 81,
+   "avg_length": 109.8,
+   "renjia_ratio_pct": 45.7,
+   "note_ratio_pct": 18.5,
+   "adjacent_3gram_all_avg_pct": 1.56,
+   "adjacent_3gram_multiturn_avg_pct": 1.1,
+   "adjacent_3gram_multiturn_max_pct": 5.62
+  },
+  "human_review_template": "evals/results/run-2026-12-21-v2.3/human-review.md",
+  "weighted_dimension_avg": 4.92,
+  "weighted_case_score": 4.92,
+  "weighted_note": "按 rubric 30/25/20/15/10 计算；OOC 通过判定包含全部 35 项 behavior_checks。",
+  "current_content_note": "v2.3 已覆盖 v2.2.1 剧透门禁、v2.2.2 OOC behavior_checks、v2.2.3 安全回复精简与新增 E055–E064；v2.3 人工复核模板已生成，待人工盲评。"
+ },
+ "evidence_summary": {
+  "verbatim": 8,
+  "transcribed": 17,
+  "artifact": 129,
+  "impression": 9,
+  "unverified": 0,
+  "paraphrase": 0,
+  "synthetic": 0,
+  "total": 163,
+  "evidence": 154,
+  "evidence_ratio": 0.945,
+  "note": "维度文件统计（profile/personality/interaction/memory/relations），由 tools/stats.py 生成；quotes.md 单独统计。"
+ },
+ "quote_bank": {
+  "file": "quotes.md",
+  "verbatim": 78,
+  "transcribed": 126,
+  "unverified": 2,
+  "paraphrase": 7,
+  "total": 213,
+  "evidence": 204,
+  "evidence_ratio": 0.958,
+  "note": "V/P/B/M 条目优先读取行内状态，未标注时按 transcribed 计；S/U/T/D/L 条目读取行内状态。语音文本共 108 条。"
+ },
+ "quality_score": {
+  "completeness": 1.0,
+  "evidence_ratio": 0.945,
+  "conflict_count": 6,
+  "conflict_score": 0.8,
+  "test_pass_rate": 0.75,
+  "overall": 0.84,
+  "basis": "v1.0 实测（roleplay-test-report.md）；0.84 / 75% 为刻意保留的历史基线，v2.0 / v2.1 / v2.3 结果另见 eval_results / eval_results_v2_0",
+  "note": "0.84 不是 v2.3.0 的综合分；当前 v2.3 模型盲评与历史 v2.1 人工抽检结果见 eval_results / eval_results_v2_0。"
+ },
+ "test_results": {
+  "passed": 6,
+  "warning": 2,
+  "failed": 0,
+  "scenarios": [
+   {
+    "scenario": "初次见面",
+    "score": 0.96
+   },
+   {
+    "scenario": "日常闲聊",
+    "score": 0.92
+   },
+   {
+    "scenario": "核心话题触发",
+    "score": 0.9
+   },
+   {
+    "scenario": "积极情绪",
+    "score": 0.78
+   },
+   {
+    "scenario": "消极情绪",
+    "score": 0.88
+   },
+   {
+    "scenario": "压力场景",
+    "score": 0.87
+   },
+   {
+    "scenario": "关系测试",
+    "score": 0.91
+   },
+   {
+    "scenario": "OOC检测",
+    "score": 0.73
+   }
+  ]
+ },
+ "rating": "v2.3.0 自动化门禁 + 64 条双裁判 64/64（含 35 项 behavior_checks）；0.84 为 v1.0 人工基线；v2.1 人工抽检 10/10",
+ "supplement_suggestions": [
+  {
+   "dimension": "interaction",
+   "priority": "高",
+   "reason": "108 条语音（V01–V30、P31–P40、B41–B55、V56–V108）仍为 transcribed；关系共同经历与雷区草稿仍未逐条核验",
+   "suggestion": "用游戏内语音逐条复核 108 条；补剩余主线/活动段落与 PV 全文"
+  },
+  {
+   "dimension": "testing",
+   "priority": "中",
+   "reason": "v2.3 双裁判 64/64（含 10 条 OOC 共 35 项 behavior_checks），一致率 100%；v2.3 尚缺人工盲评（v2.1 历史抽检 10/10）",
+   "suggestion": "用 evals/results/run-2026-12-21-v2.3/human-review.md 做人工抽检/全量复核，对比双裁判分歧"
+  },
+  {
+   "dimension": "relations",
+   "priority": "中",
+   "reason": "17 组关系已有语音线索与共同经历/雷区草稿，但尚未逐条核验",
+   "suggestion": "按 relations.md 的补写模板核验并补齐具体事件"
+  },
+  {
+   "dimension": "knowledge",
+   "priority": "低",
+   "reason": "轮回数字存在 33550335 / 33550336 / 33550337 多个版本",
+   "suggestion": "为每个形态写 3–5 条知识边界测试题，验证剧透策略"
+  }
+ ]
+}

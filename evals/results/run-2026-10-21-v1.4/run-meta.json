@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-21",
+  "skill_version": "1.4.0",
+  "method": "prompt-based subagent eval",
+  "players": 4,
+  "player_model": "sonnet",
+  "judges": 2,
+  "judge_model": "sonnet",
+  "strict_reviewer_model": "opus",
+  "notes": [
+    "玩家代理只读取技能包与问题，不读取 expected_style / must_not / spoiler_level。",
+    "裁判代理读取完整用例与回复，按 evals/rubric.md 盲评。",
+    "这是模型自评，不是人工盲评；分数只用于发现失败模式。"
+  ]
+}

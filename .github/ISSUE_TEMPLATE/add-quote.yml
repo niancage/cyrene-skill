@@ -1,0 +1,37 @@
+name: 补充 / 核验官方台词或设定
+description: 补充遗漏的游戏台词、剧情文本，或提交游戏内实机核验结果
+title: "[台词/设定] "
+labels: ["content", "good first issue"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 贡献类型
+      options:
+        - 新增官方台词（quotes.md）
+        - 游戏内逐字核验（transcribed -> verbatim）
+        - 补充或核验人物关系（relations.md）
+        - 补充背景设定或主线剧情
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 游戏版本与剧情节点
+      placeholder: 例如：3.7 主线 / 角色语音 V12 / 差分宇宙事件
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 原文内容或修改建议
+      description: 请尽量贴出完整原文；若是修正已有条目，请注明原编号（如 V12 / S10）。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 来源依据
+      description: 请附 Wiki 链接、官方公告链接，或说明“游戏内实机核对”。
+    validations:
+      required: true

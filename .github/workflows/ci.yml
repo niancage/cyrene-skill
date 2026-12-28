@@ -1,0 +1,26 @@
+name: Repo Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run evidence stats
+        run: python -B tools/stats.py
+      - name: Validate evals dataset
+        run: python -B tools/check_evals.py
+      - name: Run style stats and 3-gram repetition check
+        run: python -B tools/style_stats.py --eval-dir evals/results/run-2026-12-21-v2.3
+      - name: Run full repository consistency gate
+        run: python -B tools/verify_repo.py
+      - name: Run tool unit tests
+        run: python -B -m unittest discover -s tests -v

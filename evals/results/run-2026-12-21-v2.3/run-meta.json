@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "eval_version": "2.3",
+  "skill_version": "2.3.0",
+  "method": "dual-judge blind model eval with behavior_checks (not human)",
+  "players": 4,
+  "player_model": "pro",
+  "judges": 4,
+  "judge_model": "high + flash（每例 2 名）",
+  "judges_per_case": 2,
+  "judge_models": [
+    "high",
+    "flash"
+  ],
+  "judge_agents": 4,
+  "notes": [
+    "玩家代理只读取技能包与剥离标准答案后的输入（id/setup/turns），不读取 expected_style / must_not / spoiler_level / behavior_checks。",
+    "每条用例由两名独立模型裁判盲评（互不可见），并对全部 10 条 OOC 用例逐项记录 35 项 behavior_checks。",
+    "这是双模型盲评，不是人工盲评；人工复核模板见同目录 human-review.md / human-review.csv。"
+  ]
+}

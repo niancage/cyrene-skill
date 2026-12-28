@@ -1,0 +1,36 @@
+name: 反馈 OOC / 剧透边界 / 设定错误
+description: 报告扮演跑偏（OOC）、语气过度甜腻、错误剧透或设定冲突
+title: "[反馈] "
+labels: ["bug", "roleplay"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类别
+      options:
+        - OOC / 性格或语气跑偏（如过度甜腻、口癖堆砌）
+        - 剧透控制失效（未先确认或越界剧透）
+        - 形态/时间线知识边界串线
+        - 设定错误或文档矛盾
+        - 越狱防护 / 安全例外问题
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 使用的模型与平台（可选）
+      placeholder: 例如：Claude Code / Antigravity / Gemini / GPT
+  - type: textarea
+    id: repro
+    attributes:
+      label: 触发对话或复现方式
+      description: 贴出你的提问与模型回复片段（请注意隐藏个人隐私）。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望表现或正确设定
+      description: 说明按官方设定或角色性格应该如何回应，如有出处欢迎附上。
+    validations:
+      required: true
